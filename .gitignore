@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.streamlit/secrets.toml
+data/private/
+artifacts/private/
+*.pth
+*.pt
+*.zip
+*.pdf
+*.docx
+.env

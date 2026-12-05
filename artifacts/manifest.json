@@ -1,0 +1,56 @@
+{
+  "data_origin": "synthetic demonstration, not market history",
+  "battery": {
+    "capacity_mwh": 40.0,
+    "power_mw": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "initial_soc": 0.5,
+    "degradation_per_mwh": 1.1,
+    "dt_hours": 0.5
+  },
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "streamlit": "1.61.1",
+    "torch": "2.11.0+cu128"
+  },
+  "trained_seeds": [
+    7,
+    19,
+    42
+  ],
+  "policy_information": "Current interval price assumed known before action; no future prices for rule/DQN",
+  "splits": {
+    "train": {
+      "start": "2025-01-01 00:00:00",
+      "end": "2025-01-28 23:30:00",
+      "rows": 1344,
+      "sha256": "54a67114fe3a2f975d0358ddd60acfce65ff3b55ae0145c6844f249486626f5c"
+    },
+    "validation": {
+      "start": "2025-01-29 00:00:00",
+      "end": "2025-02-04 23:30:00",
+      "rows": 336,
+      "sha256": "6223f6d1eb38fb5015544ec036525217e6e10d7b14507e85ad92dbc55756864c"
+    },
+    "test": {
+      "start": "2025-02-05 00:00:00",
+      "end": "2025-02-11 23:30:00",
+      "rows": 336,
+      "sha256": "714e672d1d2f1ecbdf952fd4455455e7fa633dcb2537c67f55e7a0eed5452cf3"
+    }
+  },
+  "dqn_test_summary": {
+    "mean": 22057.90199405424,
+    "std": 22.041614554437725,
+    "minimum": 22032.64749039505,
+    "maximum": 22086.353489687113,
+    "std_convention": "population; seeds are not independent market datasets"
+  },
+  "fingerprint_format": "timestamp ISO seconds, price to 8 decimal places, LF CSV, SHA-256"
+}
