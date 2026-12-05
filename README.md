@@ -1,5 +1,7 @@
 # BESS Dispatch Lab
 
+[![checks](https://github.com/Matt1919/bess-dispatch-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/Matt1919/bess-dispatch-lab/actions/workflows/checks.yml)
+
 A reproducible battery energy-arbitrage demo comparing a price rule, Double DQN,
 and a perfect-foresight optimization upper bound. Built to make the engineering
 assumptions and evaluation inspectable, with an interactive Streamlit interface.

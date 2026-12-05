@@ -8,8 +8,8 @@
 - [x] English/Chinese README, method, model card, MIT license and dependencies included.
 - [x] Synthetic-data origin and current-price information assumption stated.
 - [x] Public file set excludes coursework data/templates and personal identifiers.
-- [ ] Create the GitHub repository and push the reviewed file set.
-- [ ] Observe the first remote CI run; local success does not prove remote CI success.
+- [x] Publish the reviewed file set to [Matt1919/bess-dispatch-lab](https://github.com/Matt1919/bess-dispatch-lab).
+- [x] Verify [the first remote CI run](https://github.com/Matt1919/bess-dispatch-lab/actions/runs/47584842281): clean dependency installation, 12 tests, and benchmark completed successfully on Ubuntu / Python 3.11.
 - [ ] Validate against a documented, licensed real-market dataset in a later release.
 
 Suggested repository description:

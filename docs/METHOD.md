@@ -71,8 +71,8 @@ The default generator seed is 2026; the training seeds are 7, 19 and 42. JSON fi
 contain portable network weights and validation history. No pickle is loaded.
 Matching versions and CPU execution are recommended; numeric libraries can still
 cause small cross-platform differences. The recorded results came from Python
-3.11 on Windows; the GitHub Actions workflow is provided but has not run remotely
-until a repository is published.
+3.11 on Windows. The [first GitHub Actions run](https://github.com/Matt1919/bess-dispatch-lab/actions/runs/47584842281)
+also passed clean dependency installation, all 12 tests and the benchmark on Ubuntu / Python 3.11.
 
 The test suite checks physical invariants, flat/negative-price behavior, oracle
 dominance over a feasible baseline, data validation, future-data isolation of
