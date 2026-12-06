@@ -1,5 +1,21 @@
 # Model cards: battery-control experiments
 
+## Annual walk-forward bundle (v0.3)
+
+`artifacts/multiyear/{2023,2024,2025}/` holds nine Double-DQN policies in total
+and three ridge forecasters. Each test year has independent fitting on the prior
+year (January–August train; September–December validation). All seeds use 160
+episodes, the same architecture and previous-block price observations. No model
+updates during testing. Forecast fitting includes seven warm-up days of history;
+all training labels and validation targets precede the test year.
+
+Original synthetic models are retrospective frozen references, while the old
+2025-trained real models are kept exclusively in their original v0.2 experiment.
+All fold fingerprints, checkpoint histories and per-step decisions are bundled.
+Economic scenarios are an additional accounting layer, not a new RL reward or
+an aging-aware dispatch model. See [the multi-year method](MULTIYEAR_METHOD.md).
+Intended use remains research and portfolio demonstration, not actual trading.
+
 ## Real-price bundle (v0.2)
 
 `artifacts/real/` contains three Double-DQN policies trained on AEMO NSW1 2025

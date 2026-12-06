@@ -4,7 +4,7 @@ Original code is covered by this repository's MIT license. The AEMO-sourced data
 and AEMO-derived price columns are **not relicensed as MIT**.
 
 **Data author:** Australian Energy Market Operator (AEMO).
-**Product:** Aggregated price and demand, NSW1, January–December 2025.
+**Product:** Aggregated price and demand, NSW1, complete calendar years 2022–2025.
 **Source:** [AEMO product page](https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data)
 and its linked [NEMWeb monthly-file directory](https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/).
 
@@ -19,6 +19,11 @@ regional reference prices are averaged into a 30-minute control-block price. The
 timestamp is the block start, in fixed AEST (UTC+10). Original timestamps denote
 5-minute interval ends. Demand columns are not used. `data/aemo/provenance.json`
 records the exact monthly URLs, raw-file SHA-256 digests and retrieval time.
+
+`data/multiyear/2022/`, `2023/` and `2024/` contain the additional annual
+extracts and separate provenance records under the same transformation and
+permission terms. `artifacts/multiyear/*/dispatch.csv.gz` contains derived price
+columns and simulated decisions, not AEMO forecasts or instructions.
 
 Price columns in `artifacts/real/forecast_trace.csv` and `dispatch.csv.gz` derive
 from that extract. Forecasts, hypothetical dispatch and evaluation results were

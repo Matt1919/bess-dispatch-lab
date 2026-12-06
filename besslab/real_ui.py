@@ -20,7 +20,11 @@ def load_results(version):
 
 
 def render():
-    mode = st.sidebar.radio("Real-data mode", ["Recorded benchmark", "Run an interactive experiment"])
+    mode = st.sidebar.radio("Real-data mode", ["Recorded benchmark", "Run an interactive experiment", "Multi-year validation & costs"])
+    if mode == "Multi-year validation & costs":
+        from .multiyear_ui import render as render_multiyear
+        render_multiyear()
+        return
     if mode == "Run an interactive experiment":
         from .experiment_ui import render as render_experiment
         render_experiment()

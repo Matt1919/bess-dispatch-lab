@@ -1,5 +1,16 @@
 # Release verification
 
+## v0.3 multi-year and economic validation
+
+- Four complete NSW input years (2022–2025), including leap-year validation, attributed and fingerprinted.
+- Nine DQN models and three forecasters fitted only before their 2023/2024/2025 test year; all 1,096 test days replayed.
+- All 11 policies retain full per-step logs, yearly/downside statistics and paired block-bootstrap comparisons.
+- Capital, O&M, calendar/cycle fade, availability, replacement timing and disposal accounted for without double-counting the old wear proxy.
+- Default capex table visually checked against CSIRO GenCost; other economic assumptions explicitly labeled illustrative.
+- All 34 local tests passed, including all-year physical accounting, causal signals, policy replay and interactive cost recalculation.
+- Annual and cost tabs exercised in local Chrome; result chart and interface screenshots inspected.
+- CI checks bundled multi-year audit consistency and regenerates economic/sensitivity reports; full annual dispatch replay was run locally.
+
 ## Interactive experiment update
 
 - On-demand 1–7 day experiments recompute all 11 controllers with editable battery parameters.

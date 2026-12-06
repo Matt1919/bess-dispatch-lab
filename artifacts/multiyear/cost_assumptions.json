@@ -1,0 +1,33 @@
+{
+  "defaults": {
+    "pack_aud_kwh": 274.0,
+    "balance_of_plant_aud_kw": 596.0,
+    "site_connection_aud": 0.0,
+    "fixed_om_fraction": 0.01,
+    "variable_om_aud_mwh": 0.5,
+    "project_years": 15,
+    "discount_rate": 0.08,
+    "availability": 0.97,
+    "calendar_fade": 0.01,
+    "cycle_life_efc": 6000.0,
+    "replacement_soh": 0.8,
+    "replacement_pack_fraction": 0.7,
+    "decommission_fraction": 0.02,
+    "salvage_fraction": 0.0
+  },
+  "capex_source": "CSIRO GenCost 2024-25 Final, Table B.5, 2024 four-hour reference; not a current site quote",
+  "capex_source_url": "https://www.csiro.au/-/media/Energy/GenCost/GenCost2024-25Final_20250626-2.pdf",
+  "other_parameters": "Illustrative analyst assumptions, not manufacturer warranty or sourced point estimates",
+  "dispatch_battery": "40 MWh nameplate / 10 MW; 20-80% SoC, hence 24 MWh usable",
+  "cashflow_basis": "Gross electricity revenue, excluding legacy throughput wear proxy",
+  "lifetime_revenue": "Repeat mean annual or individual historical-year scenario without escalation; no inflation adjustment",
+  "aging_model": "Linear calendar + EFC fade; annual mean SoH and availability scale revenue/throughput, no aging redispatch",
+  "replacement": "At start of next year after SoH reaches threshold; pack only; no replacement after project ends",
+  "omissions": [
+    "FCAS/capacity revenues",
+    "Tax/debt",
+    "Bid timing and network charges",
+    "Real site quotations",
+    "Intrayear replacement and outage timing"
+  ]
+}

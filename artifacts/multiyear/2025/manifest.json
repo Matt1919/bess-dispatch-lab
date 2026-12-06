@@ -1,0 +1,37 @@
+{
+  "version": "0.3",
+  "test_year": 2025,
+  "training_year": 2024,
+  "train_sha256": "2967c3d8f994f97b2fd3605cf9f07387d8400095f1054593ae75ff21f764b182",
+  "validation_sha256": "03243be66f89de6785369ae0e2da58a7f6fe17b48e0754a58dbd98e74ae06f43",
+  "data_sha256": "99876530eb0341b625487acb721857523f95259387df93f6e5280d79b764beed",
+  "test_sha256": "c85a174f418da81128f626551cae0ab05897fe54d9b5ed366ba141c9b56acf63",
+  "battery": {
+    "capacity_mwh": 40.0,
+    "power_mw": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "initial_soc": 0.5,
+    "degradation_per_mwh": 1.1,
+    "dt_hours": 0.5
+  },
+  "train_start": "2024-01-08 00:00:00",
+  "train_end": "2024-08-31 23:30:00",
+  "validation_start": "2024-09-01 00:00:00",
+  "validation_end": "2024-12-31 23:30:00",
+  "test_start": "2025-01-01 00:00:00",
+  "test_end": "2025-12-31 23:30:00",
+  "test_days": 365,
+  "dqn_episodes": 160,
+  "forecasts_frozen_during_test": true,
+  "algorithms_selected_retrospectively": true,
+  "limitations": [
+    "Final historical prices, no publication-vintage reconstruction",
+    "NSW only",
+    "Daily cyclic energy and 30-minute constant power",
+    "No actual bid/dispatch reconstruction",
+    "Frozen synthetic models are retrospective reference policies"
+  ]
+}

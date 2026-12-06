@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="BESS Dispatch Lab", page_icon="⚡", layout="wide")
 st.title("BESS Dispatch Lab")
 st.caption("Battery storage · reproducible control experiments · transparent evaluation")
-source = st.sidebar.radio("Price source", ["AEMO NSW 2025", "Built-in synthetic example", "Upload your CSV"])
-if source == "AEMO NSW 2025":
+source = st.sidebar.radio("Price source", ["AEMO NSW real prices", "Built-in synthetic example", "Upload your CSV"])
+if source == "AEMO NSW real prices":
     from besslab.real_ui import render
     render()
     st.stop()
 st.info("Synthetic/custom-data sandbox. Current interval price is assumed known before dispatch. "
-        "For a causal real-price comparison, select AEMO NSW 2025.")
+        "For a causal real-price comparison, select AEMO NSW real prices.")
 upload = None
 if source == "Upload your CSV":
     upload = st.sidebar.file_uploader("Half-hourly prices: timestamp, price_aud_mwh", type="csv")

@@ -13,3 +13,4 @@ artifacts/private/
 *.docx
 .env
 data/aemo/raw/
+data/multiyear/**/raw/

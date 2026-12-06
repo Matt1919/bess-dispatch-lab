@@ -2,13 +2,48 @@
 
 [![checks](https://github.com/Matt1919/bess-dispatch-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/Matt1919/bess-dispatch-lab/actions/workflows/checks.yml)
 
-**v0.2 — Australian real-price replay with forecast-driven battery control.**
+**v0.3 — Multi-year Australian battery-control validation and lifetime costs.**
 
-Compare forecast-driven rolling optimization, a lagged-price rule, retrained Double DQN,
-and the original frozen synthetic DQN on **AEMO NSW1 2025 electricity prices**.
-An interactive Streamlit app makes the price forecasts, physical constraints and results inspectable.
+Use **AEMO NSW1 2022–2025 prices** to train/select on each prior year and test
+2023, 2024 and 2025 in full: **1,096 held-out days**, nine retrained DQN policies,
+three ridge forecasters and unfiltered reference policies. An interactive app
+compares dispatch, downside risk and editable lifetime battery-cost scenarios.
 
 [中文说明](README.zh-CN.md) · [Real-market method](docs/REAL_MARKET.md) · [Data sources & UNSW resources](docs/DATA_SOURCES.md) · [Data permissions](DATA_LICENSE.md)
+
+## Does it hold up across years and costs?
+
+| Full test year | Rule | Walk-forward DQN, 3-seed mean | Ridge forecast MPC |
+| --- | ---: | ---: | ---: |
+| 2023 | 552,602 | 1,044,590 | 1,507,758 |
+| 2024 | 1,347,930 | 1,539,734 | 2,757,520 |
+| 2025 | 1,372,665 | 1,683,246 | 1,947,625 |
+
+Values are **AUD dispatch scores after the legacy throughput proxy**, before
+capital investment and lifetime operating costs. No seed is selected on test performance.
+
+Ridge-MPC has the strongest annual result among the causal controllers in each
+of these three years. DQN beats the rule on mean annual score, but its paired
+seven-day block-bootstrap intervals cross zero in 2024 and 2025. Ridge-MPC's
+five best days contribute 22–37% of its positive daily score; its worst 2025 day
+loses AUD 32,181. These are material limits to reliability, not hidden exclusions.
+
+Under the default **AUD 16.92m initial capex, 15-year life and 8% discount rate**,
+repeating mean annual market conditions gives Ridge-MPC **NPV −AUD 6.10m** and
+the three DQN scenarios mean NPV **−AUD 10.99m**. These account for operating
+costs, availability, simplified fading, pack replacement and disposal. They
+start from gross electricity revenue so the legacy wear proxy is not counted twice.
+
+The conclusion is cost-sensitive: scaling pack/BOP costs to 60% of the reference
+at the same 8% discount rate gives Ridge-MPC **+AUD 2.71m NPV**. This is a scenario,
+not a quote or an investment forecast. Aging scales cash flows rather than
+rerunning dispatch; FCAS and other revenue streams are excluded.
+
+![Multi-year validation and economic scenarios](docs/multiyear-results.png)
+
+[Full method, cost sources and limitations](docs/MULTIYEAR_METHOD.md) ·
+[Annual audit](artifacts/multiyear/annual.csv) · [Economic scenarios](artifacts/multiyear/economics.csv) ·
+[Cost sensitivity](artifacts/multiyear/cost_sensitivity.csv)
 
 ![NSW held-out comparison](docs/real-benchmark.png)
 
@@ -30,6 +65,14 @@ commercial optimizer or PyTorch installation is needed to inspect it. NumPy runs
 the bundled JSON networks. The original configurable synthetic sandbox is still
 available from the price-source selector.
 
+Select **Multi-year validation & costs** in the real-data sidebar for the new
+year-by-year comparison, downside diagnostics and adjustable economic analysis.
+Change capex, O&M, discount rate, life, availability, fade or replacement cost,
+then click **Recalculate costs**. The original v0.2 replay remains available.
+
+![Multi-year interface](docs/multiyear-preview.png)
+![Editable lifetime cost scenarios](docs/cost-preview.png)
+
 Select **Run an interactive experiment** in the real-data sidebar to recompute
 1–7 held-out days with editable capacity, power, efficiency and throughput cost.
 All 11 controllers run again: DQN performs inference with frozen weights and MPC
@@ -42,7 +85,7 @@ there is currently no public hosted app. [Step-by-step Chinese guide](docs/QUICK
 
 ![Interactive experiment with editable battery parameters](docs/interactive-experiment.png)
 
-## What was compared?
+## Original v0.2 experiment (retained for comparison)
 
 40 MWh / 10 MW battery, 95% one-way efficiency, SoC 20–80%, daily start/end SoC 50%,
 AUD 1.1/MWh AC-throughput cost. The test period is **1 November–31 December 2025**.
@@ -95,6 +138,20 @@ network constraints, fees, FCAS, capital costs and detailed aging are outside sc
 
 ## Reproduce
 
+Bundled multi-year results and models need no network access to inspect:
+
+```bash
+python -m unittest discover -s tests -v
+python -m besslab.multiyear_report
+python -m besslab.multiyear  # full replay; can take several minutes
+```
+
+To retrain annual models, install `requirements-train.txt` and run
+`python -m besslab.multiyear --train`. `--year 2024` limits the run to one fold.
+Source downloads and the fixed splits are documented in [MULTIYEAR_METHOD](docs/MULTIYEAR_METHOD.md).
+
+The commands below reproduce the original v0.2 experiment:
+
 The transformed real-price extract and inference artifacts are bundled.
 
 ```bash
@@ -137,6 +194,8 @@ idealized and must not be mixed with the causal real-price results.
 | `app.py`, `besslab/real_ui.py` | Interactive synthetic and real-price views |
 | `data/aemo/`, `artifacts/real/` | Attributed price extract, models, results and provenance |
 | `tests/` | Physical invariants, no-future-information tests, replay and UI checks |
+| `besslab/multiyear.py`, `artifacts/multiyear/` | Annual walk-forward models, complete logs and reliability metrics |
+| `besslab/economics.py`, `besslab/multiyear_ui.py` | Lifetime cost accounting, sensitivity and interactive comparison |
 
 ## Attribution and next steps
 
@@ -148,5 +207,5 @@ This project is not endorsed by AEMO or UNSW.
 
 The project grew from the author's coursework but does not distribute instructor
 templates, submitted assignments or course data. The next useful extensions are
-multiple years/regions, point-in-time AEMO predispatch forecasts, stronger
-forecast-aware DQN states, realistic bid timing and risk-aware objectives.
+other regions, point-in-time AEMO predispatch forecasts, stronger forecast-aware
+DQN states, aging-aware redispatch, realistic bid timing and risk-aware objectives.
