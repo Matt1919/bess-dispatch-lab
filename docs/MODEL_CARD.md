@@ -1,4 +1,29 @@
-# Model card: synthetic battery Double DQN v0.1
+# Model cards: battery-control experiments
+
+## Real-price bundle (v0.2)
+
+`artifacts/real/` contains three Double-DQN policies trained on AEMO NSW1 2025
+history and a direct 48-step ridge forecaster. Intended use is reproducible research
+and portfolio demonstration, not actual market bidding or equipment control.
+Data are attributed to AEMO under [DATA_LICENSE.md](../DATA_LICENSE.md).
+
+January–August supplies training history; September–October selects model settings
+and checkpoints; November–December is held out. Price observations are lagged by one
+completed half-hour block. Forecast features use only earlier prices and calendar data.
+The original v0.1 policies are separately evaluated, unchanged, as frozen transfer baselines.
+
+Real-data DQN test net values range from AUD 146,751 to 222,268; ridge-MPC produces
+AUD 216,841 and frozen synthetic DQN averages AUD 249,533. These are hypothetical
+single-window values; the new controller does not dominate the old ones. See
+[the full method and all seed results](REAL_MARKET.md).
+
+Limitations include final-price revision/vintage mismatch, assumed immediate past-block
+availability, different feature representations between DQN and MPC, one year/region,
+daily cyclic energy, half-hour constant power, no network/FCAS/bidding constraints,
+and no capital costs or detailed degradation. Models and normalization stay fixed
+during testing. Do not select a deployment policy using these test outcomes.
+
+## Synthetic bundle (v0.1)
 
 **Purpose:** portfolio demonstration of transparent storage-control evaluation.
 **Not intended for:** trading, financial projections, hardware control or grid operation.

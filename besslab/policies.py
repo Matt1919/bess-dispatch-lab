@@ -33,13 +33,14 @@ class NeuralPolicy:
         return [0.0, self.battery.power_mw, -self.battery.power_mw][int(x.argmax())]
 
 
-def oracle_day(prices, battery=Battery()):
+def oracle_day(prices, battery=Battery(), initial_energy=None):
     """Daily perfect-foresight MILP, continuous power and binary charge mode.
 
     A generous upper bound, not a deployable strategy. Binary mode prevents
     simultaneous charge/discharge, including at negative electricity prices.
     """
     b, n = battery, len(prices)
+    initial_energy = b.initial_energy if initial_energy is None else initial_energy
     # Variables: charge[n], discharge[n], energy_after[n], mode[n].
     cost = np.r_[(prices+b.degradation_per_mwh)*b.dt_hours,
                  (-prices+b.degradation_per_mwh)*b.dt_hours, np.zeros(2*n)]
@@ -55,7 +56,7 @@ def oracle_day(prices, battery=Battery()):
         if t:
             matrix[t, 2*n+t-1] = -1
         else:
-            lo[t] = hi[t] = b.initial_energy
+            lo[t] = hi[t] = initial_energy
         matrix[n+t, t], matrix[n+t, 3*n+t] = 1, -b.power_mw
         lo[n+t], hi[n+t] = -np.inf, 0
         matrix[2*n+t, n+t], matrix[2*n+t, 3*n+t] = 1, b.power_mw

@@ -122,19 +122,24 @@ def observation(energy, price, step, steps, mean, std, battery):
                      np.sin(angle), np.cos(angle), (steps-step)/steps], dtype=np.float32)
 
 
-def simulate(frame, policy, battery=Battery(), name="policy"):
+def simulate(frame, policy, battery=Battery(), name="policy", decision_prices=None):
     df = validate_prices(frame, battery)
+    signals = df.price_aud_mwh.to_numpy() if decision_prices is None else np.asarray(decision_prices, dtype=float)
+    if signals.shape != (len(df),) or not np.isfinite(signals).all():
+        raise ValueError("Decision-price signals must be finite and aligned with all intervals")
     rows = []
     for _, day in df.groupby(df.timestamp.dt.date, sort=True):
         energy = battery.initial_energy
         prices = day.price_aud_mwh.to_numpy()
         for step, (timestamp, price) in enumerate(zip(day.timestamp, prices)):
-            request = float(policy(energy, float(price), step, len(day)))
+            signal = float(signals[day.index[step]])
+            request = float(policy(energy, signal, step, len(day)))
             before = energy
             energy, actual = transition(energy, request, len(day)-step-1, battery)
             revenue = -actual*battery.dt_hours*price
             degradation = abs(actual)*battery.dt_hours*battery.degradation_per_mwh
             rows.append(dict(timestamp=timestamp, strategy=name, price_aud_mwh=price,
+                             decision_price_aud_mwh=signal,
                              requested_mw=request, grid_mw=actual, energy_before_mwh=before,
                              energy_mwh=energy, soc=energy/battery.capacity_mwh,
                              revenue_aud=revenue, degradation_aud=degradation,

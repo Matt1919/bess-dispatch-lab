@@ -12,3 +12,4 @@ artifacts/private/
 *.pdf
 *.docx
 .env
+data/aemo/raw/

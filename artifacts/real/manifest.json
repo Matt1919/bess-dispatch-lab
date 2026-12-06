@@ -1,0 +1,59 @@
+{
+  "version": "0.2",
+  "experiment": "NSW1 2025, fixed chronological split",
+  "battery": {
+    "capacity_mwh": 40.0,
+    "power_mw": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "initial_soc": 0.5,
+    "degradation_per_mwh": 1.1,
+    "dt_hours": 0.5
+  },
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1"
+  },
+  "dqn_training_episodes": {
+    "7": 160,
+    "19": 160,
+    "42": 160
+  },
+  "data_sha256": "c85a174f418da81128f626551cae0ab05897fe54d9b5ed366ba141c9b56acf63",
+  "train_sha256": "29255a820233019a422a976c125454ebac0e4be8e1694fa4e063e8eacac36488",
+  "validation_sha256": "63c85d8e16939f349845fbd2110d8481bee9da731b56b442364b8a45f7cf274a",
+  "test_sha256": "510a328822d3a21d36cde24b18f60bdd7c48f15258728801cfcca40bb6ca5e50",
+  "region": "NSW1",
+  "year": 2025,
+  "test_days": 61,
+  "forecast_alpha": 1.0,
+  "dqn_seeds": [
+    7,
+    19,
+    42
+  ],
+  "test_start": "2025-11-01 00:00:00",
+  "test_end": "2025-12-31 23:30:00",
+  "information": "Only completed price blocks. Current/future realized RRP excluded from decisions except oracle.",
+  "settlement": "Six 5-minute RRP values averaged; constant power for each 30-minute block.",
+  "forecast_fitting": "Training labels end before 2025-09-01; validation ends before 2025-11-01; no test refitting.",
+  "observation_features": "DQN uses previous block price, SoC and time; MPC uses forecast trajectory built from past prices/time.",
+  "caveats": [
+    "Final historical prices are not a publication-vintage archive",
+    "No actual bidding/dispatch reconstruction",
+    "Single region/year",
+    "Daily cyclic energy",
+    "No network constraints, fees, FCAS or capex"
+  ],
+  "full_comparison": true,
+  "real_dqn_test": {
+    "mean": 193234.94211302963,
+    "std": 33207.63318712514,
+    "min": 146750.78769930298,
+    "max": 222268.21040347806
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "author": "Australian Energy Market Operator (AEMO)",
+  "source_page": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "copyright_permissions": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
+  "region": "NSW1",
+  "year": 2025,
+  "retrieved_at_utc": "2026-12-06T00:08:27.026378+00:00",
+  "market_timezone": "AEST / UTC+10, no daylight saving",
+  "source_timestamps": "5-minute interval END",
+  "output_timestamps": "30-minute control block START",
+  "transformation": "Shift interval ends back 5 minutes; arithmetic mean of six RRP observations per block",
+  "price_unit": "AUD/MWh",
+  "rows": 17520,
+  "files": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202501_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202501_NSW1.CSV",
+      "raw_sha256": "975e8603457f1370f818c880e18a8a7f0c09794410a04d83a0b6f677dca9906a",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202502_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202502_NSW1.CSV",
+      "raw_sha256": "2fe774a2dc257900ea734278de663dac63b95e5967a5b5e2384aa4d5df17a146",
+      "raw_rows": 8064,
+      "control_rows": 1344
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202503_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202503_NSW1.CSV",
+      "raw_sha256": "bc5589d85400e2ce9dcbf93232ca17676280f3b0d6369a208c37efb923a04986",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202504_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202504_NSW1.CSV",
+      "raw_sha256": "164a09c6a1047767f23f15eb2ffdbfca4ada76b4cfef6f69e23a4cc8c9a25949",
+      "raw_rows": 8640,
+      "control_rows": 1440
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202505_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202505_NSW1.CSV",
+      "raw_sha256": "76132a704b56a633eccbdd4377998f7e23be636c77290082ad043684e8c4becb",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202506_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202506_NSW1.CSV",
+      "raw_sha256": "e84113497898ea664896f3d18f14c1244c9cb66dc939ed36ca8e0e27e0339383",
+      "raw_rows": 8640,
+      "control_rows": 1440
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202507_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202507_NSW1.CSV",
+      "raw_sha256": "caeb430a075a74c53ac98b8021756f61fc1dd0c0c20c72cf61b3b7a846649ccc",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202508_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202508_NSW1.CSV",
+      "raw_sha256": "7c5309b9cc14c4835f30e694c4599ec16be395e2cc69e1415358e375b2d64051",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202509_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202509_NSW1.CSV",
+      "raw_sha256": "2216c9a6d76c16c76d3af1b459cef3b4d1e64a2ff79d8a4caabe156056f318b2",
+      "raw_rows": 8640,
+      "control_rows": 1440
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202510_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202510_NSW1.CSV",
+      "raw_sha256": "d0b438c469bff79b8a93d23c0ce87335f2b73159bebf41acfb7e722202e19303",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202511_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202511_NSW1.CSV",
+      "raw_sha256": "11ce9a97a9ec6748eabe9fe436e4f90245a3da1fd39fb445261a824bbbf20572",
+      "raw_rows": 8640,
+      "control_rows": 1440
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202512_NSW1.CSV",
+      "file": "PRICE_AND_DEMAND_202512_NSW1.CSV",
+      "raw_sha256": "d6c5968d4dda350edccc928c52b2dadc55a1df4aebfeb73cee7fa989a288565b",
+      "raw_rows": 8928,
+      "control_rows": 1488
+    }
+  ],
+  "caveat": "Final/revised historical prices, not a point-in-time release archive"
+}

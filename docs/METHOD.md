@@ -1,4 +1,7 @@
-# Method and reproducibility
+# Synthetic benchmark method and reproducibility (v0.1)
+
+For the default v0.2 real-price experiment, see [REAL_MARKET.md](REAL_MARKET.md).
+The current-price observation assumption below applies only to the synthetic/custom sandbox.
 
 ## Battery
 

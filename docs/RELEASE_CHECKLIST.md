@@ -1,4 +1,15 @@
-# v0.1 release checklist
+# Release verification
+
+## v0.2 real-market release
+
+- Official AEMO NSW1 2025 source files validated and attributed; transformations and raw hashes recorded.
+- Forecast-driven MPC, seasonal MPC, three retrained DQN seeds and three frozen original policies evaluated on the fixed test period.
+- Current/future-price exclusion, physical accounting and artifact replay covered by tests.
+- All 21 local tests passed; real-data browser views inspected.
+- The [current GitHub workflow status](https://github.com/Matt1919/bess-dispatch-lab/actions/workflows/checks.yml) reports Linux installation, tests, synthetic benchmark and full real-market replay.
+- Real trading, publication-vintage reconstruction and multi-year generalization remain outside this release.
+
+## v0.1 release checklist
 
 - [x] Core physics and constraints tested, including round-trip loss and negative prices.
 - [x] Three seeds trained, validation checkpoint selection recorded, test logs exported.
