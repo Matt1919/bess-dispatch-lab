@@ -20,6 +20,11 @@ def load_results(version):
 
 
 def render():
+    mode = st.sidebar.radio("Real-data mode", ["Recorded benchmark", "Run an interactive experiment"])
+    if mode == "Run an interactive experiment":
+        from .experiment_ui import render as render_experiment
+        render_experiment()
+        return
     manifest_path = ROOT/"artifacts"/"real"/"manifest.json"
     if not manifest_path.exists():
         st.info("Real-market results are not installed. See the README real-data reproduction command.")

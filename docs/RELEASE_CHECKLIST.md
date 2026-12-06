@@ -1,5 +1,14 @@
 # Release verification
 
+## Interactive experiment update
+
+- On-demand 1–7 day experiments recompute all 11 controllers with editable battery parameters.
+- Default settings reproduce the saved benchmark day; changed settings preserve physical constraints and label DQN transfer.
+- The interface retains the last submitted settings with its results; exploratory runs do not overwrite benchmark artifacts.
+- All 25 local tests passed, including actual form submission through Streamlit AppTest.
+- The live local Chrome interface was exercised and its preview saved.
+- A plain-language Chinese guide explains installation, data acquisition and the limits of CSV upload.
+
 ## v0.2 real-market release
 
 - Official AEMO NSW1 2025 source files validated and attributed; transformations and raw hashes recorded.

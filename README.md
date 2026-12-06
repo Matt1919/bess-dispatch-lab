@@ -30,7 +30,17 @@ commercial optimizer or PyTorch installation is needed to inspect it. NumPy runs
 the bundled JSON networks. The original configurable synthetic sandbox is still
 available from the price-source selector.
 
+Select **Run an interactive experiment** in the real-data sidebar to recompute
+1–7 held-out days with editable capacity, power, efficiency and throughput cost.
+All 11 controllers run again: DQN performs inference with frozen weights and MPC
+solves fresh schedules. Changed battery settings are explicitly labeled as DQN
+transfer experiments, not retraining. Export dispatch, metrics and run settings.
+The published 61-day benchmark remains unchanged. GitHub hosts the source;
+there is currently no public hosted app. [Step-by-step Chinese guide](docs/QUICKSTART.zh-CN.md).
+
 ![Real-market interface](docs/real-app-preview.png)
+
+![Interactive experiment with editable battery parameters](docs/interactive-experiment.png)
 
 ## What was compared?
 
